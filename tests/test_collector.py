@@ -26,7 +26,8 @@ def fake_github(pages, crash_on=None):
         bot = {"__typename": "Bot", "id": "b", "databaseId": 1}
         nodes = [
             {"id": f"{number}-{i}", "createdAt": "2025-01-01T00:00:00Z",
-             "closedAt": None, "mergedAt": None, "author": author}
+             "closedAt": None, "mergedAt": None, "author": author,
+             "number": number * 2 + i, "mergedBy": None}
             for i, author in enumerate([None, bot])
         ] if pages else []
         page_info = {

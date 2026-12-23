@@ -11,7 +11,11 @@ query($owner: String!, $name: String!, $cursor: String) {
       totalCount
       pageInfo { hasNextPage endCursor }
       nodes {
-        id createdAt closedAt mergedAt
+        id number createdAt closedAt mergedAt
+        mergedBy {
+          ... on User { databaseId }
+          ... on Bot { databaseId }
+        }
         author {
           __typename
           ... on User { id databaseId }
@@ -30,7 +34,7 @@ def setup(db):
         id TEXT PRIMARY KEY, repo TEXT NOT NULL,
         created_at TEXT, closed_at TEXT, merged_at TEXT,
         author_type TEXT, author_id TEXT, author_db_id INTEGER,
-        fetched_at TEXT);
+        fetched_at TEXT, number INTEGER, merged_by_db_id INTEGER);
     CREATE TABLE IF NOT EXISTS progress (
         repo TEXT PRIMARY KEY, end_cursor TEXT, done INTEGER NOT NULL);
     """)
@@ -42,15 +46,18 @@ def save_page(db, repo, prs):
     with db:
         for pr in prs["nodes"]:
             author = pr["author"] or {}
+            merger = pr["mergedBy"] or {}
             db.execute(
                 """INSERT INTO pull_requests
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, ?, ?)
                    ON CONFLICT(id) DO UPDATE SET
                        closed_at = excluded.closed_at,
                        merged_at = excluded.merged_at,
+                       merged_by_db_id = excluded.merged_by_db_id,
                        fetched_at = excluded.fetched_at""",
                 (pr["id"], repo, pr["createdAt"], pr["closedAt"], pr["mergedAt"],
-                 author.get("__typename"), author.get("id"), author.get("databaseId")),
+                 author.get("__typename"), author.get("id"), author.get("databaseId"),
+                 pr["number"], merger.get("databaseId")),
             )
 
         db.execute(
