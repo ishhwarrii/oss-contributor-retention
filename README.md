@@ -62,3 +62,6 @@ tests/                 tests that run without network access
 ## Data and privacy
 
 Raw data is not committed. Published results will be aggregated, without usernames or comment text.
+
+##LICENSE 
+This project is licensed under the [MIT License](LICENSE).
