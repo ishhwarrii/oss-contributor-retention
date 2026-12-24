@@ -88,3 +88,17 @@ def test_client_honours_retry_after():
 
     assert fetch("query", {}) == {"data": {}}
     assert waits == [7]
+
+
+def test_number_and_merger_are_stored():
+    db = new_db()
+    result = fake_github(1)("query", {"cursor": None})
+    nodes = result["data"]["repository"]["pullRequests"]["nodes"]
+    nodes[1]["mergedBy"] = {"databaseId": 42}
+
+    collect(db, lambda query, variables: result, "o", "n")
+
+    rows = db.execute(
+        "SELECT number, merged_by_db_id FROM pull_requests ORDER BY number"
+    ).fetchall()
+    assert rows == [(0, None), (1, 42)]
