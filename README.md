@@ -2,7 +2,7 @@
 
 An observational study of whether first-time pull request authors return to a repository.
 
-**Status:** Data collector completeed, designing the database. There are no results yet.
+**Status:** protocol, pull request collector and database schema are complete. Next: choosing the study repositories. There are no results yet.
 
 ## Research questions
 
