@@ -148,3 +148,13 @@ Rough plan for 8 to 10 hours a week, about 14 weeks.
 Each milestone runs the same way: concept, your attempt, code review, revision.
 
 **Scope guard.** If time is short, drop M7 first, then H4.
+
+## Protocol changes
+
+**26 December 2026 (v1.1), before any retention results were examined**
+
+- Repository eligibility, including the minimum of 50 first-time PR authors, is judged on 2023 data only. This replaces the cohort-period threshold above.
+- Candidates come from GH Archive instead of the GitHub Search API.
+- Qualifying repositories stay in the sample whatever happens to them later.
+
+Reason: a repository that declined during the study period should not drop out.
